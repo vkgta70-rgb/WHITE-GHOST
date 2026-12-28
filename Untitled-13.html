@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHITE GHOST | وايت قوست - WGT</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Cinzel:wght@700;900&family=Inter:wght@400;600;700;900&family=Oswald:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'Inter', 'sans-serif'],
+                        tajawal: ['Tajawal', 'Inter', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                        oswald: ['Oswald', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        wg: {
+                            black: '#050507',
+                            dark: '#0d0d12',
+                            card: '#111118',
+                            border: '#272730',
+                            ice: '#f8fafc',
+                            silver: '#94a3b8',
+                            smoke: '#475569',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050507;
+            color: #f8fafc;
+            font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        @keyframes ghostFloat {
+            0%, 100% {
+                transform: translateY(0px);
+                filter: drop-shadow(0 0 22px rgba(248, 250, 252, 0.22));
+            }
+            50% {
+                transform: translateY(-10px);
+                filter: drop-shadow(0 0 38px rgba(248, 250, 252, 0.42));
+            }
+        }
+
+        .ghost-float {
+            animation: ghostFloat 5s ease-in-out infinite;
+        }
+
+        .glow-card {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .glow-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px -10px rgba(248, 250, 252, 0.16);
+            border-color: rgba(248, 250, 252, 0.45);
+        }
+
+        .leader-card {
+            background: linear-gradient(145deg, rgba(24, 24, 30, 0.96) 0%, rgba(8, 8, 12, 0.98) 100%);
+            border: 1px solid rgba(248, 250, 252, 0.32);
+            box-shadow: 0 0 30px rgba(248, 250, 252, 0.06);
+        }
+
+        .leader-card:hover {
+            box-shadow: 0 16px 45px -8px rgba(248, 250, 252, 0.2);
+            border-color: #f8fafc;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.08);
+            transition: opacity 1.3s ease-in-out, transform 6.5s ease-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: all 0.7s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .admin-only {
+            display: none !important;
+        }
+
+        body.is-authenticated .admin-only {
+            display: inline-flex !important;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050507; }
+        ::-webkit-scrollbar-thumb { background: #272730; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f8fafc; }
+    </style>
+</head>
+<body class="antialiased selection:bg-wg-ice selection:text-wg-black">
+
+    <!-- شريط التنقل العلوي -->
+    <nav id="navbar" class="fixed top-0 inset-x-0 z-50 bg-wg-black/85 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl overflow-hidden border border-white/25 bg-wg-black shadow-lg shadow-white/10 group-hover:border-white transition shrink-0">
+                        <img
+                            src="image.jpg"
+                            onerror="this.src='https://placehold.co/120x120/050507/f8fafc?text=WGT'"
+                            alt="WHITE GHOST Logo"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-cinzel text-lg sm:text-xl font-black tracking-widest text-wg-ice leading-none">WHITE GHOST</span>
+                        <span class="font-oswald text-[11px] text-wg-silver font-semibold tracking-[0.25em] mt-1">وايت قوست • WGT</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center gap-7 text-sm font-bold text-zinc-400">
+                    <a href="#home" class="hover:text-white transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-white hover:after:w-full after:transition-all">الرئيسية</a>
+                    <a href="#hierarchy" class="hover:text-white transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-white hover:after:w-full after:transition-all">الرتب والقيادة</a>
+                    <a href="#rules" class="hover:text-white transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-white hover:after:w-full after:transition-all">القوانين</a>
+                    <a href="#apply" class="hover:text-white transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-white hover:after:w-full after:transition-all">التقديم</a>
+                    <a href="#discord" class="hover:text-white transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-white hover:after:w-full after:transition-all">الديسكورد</a>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <button
+                        type="button"
+                        id="openAdminBtn"
+                        class="admin-only items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/20 text-zinc-200 text-xs sm:text-sm font-bold transition"
+                    >
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span class="hidden lg:inline">لوحة الإدارة</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="authBtn"
+                        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-bold transition"
+                    >
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span id="authBtnLabel">تسجيل الدخول</span>
+                    </button>
+
+                    <a
+                        href="https://discord.gg/WGT"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="discord-server-link hidden sm:inline-flex items-center gap-2 bg-wg-ice hover:bg-zinc-200 text-wg-black text-sm font-black px-5 py-2.5 rounded-xl shadow-lg shadow-white/10 transition hover:scale-105"
+                    >
+                        <i class="fa-brands fa-discord text-lg"></i>
+                        <span>الديسكورد</span>
+                    </a>
+
+                    <button
+                        type="button"
+                        id="mobileMenuBtn"
+                        class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/15 text-white hover:bg-white/10 transition"
+                        aria-label="فتح القائمة"
+                    >
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-wg-dark/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-5 space-y-2">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/5 text-white font-bold">الرئيسية</a>
+            <a href="#hierarchy" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/5 text-white font-bold">الرتب والقيادة</a>
+            <a href="#rules" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/5 text-white font-bold">القوانين</a>
+            <a href="#apply" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/5 text-white font-bold">التقديم</a>
+            <a href="#discord" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/5 text-white font-bold">الديسكورد</a>
+            <a
+                href="https://discord.gg/WGT"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="discord-server-link flex items-center justify-center gap-2 bg-wg-ice text-wg-black font-black py-3 rounded-xl mt-2"
+            >
+                <i class="fa-brands fa-discord text-lg"></i>
+                <span>دخول سيرفر الديسكورد (WGT)</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي مع الخلفية المتحركة -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div id="slideshowContainer" class="absolute inset-0 z-0"></div>
+        <div class="absolute inset-0 z-10 bg-gradient-to-b from-black/80 via-black/55 to-wg-black"></div>
+        <div class="absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,rgba(248,250,252,0.08)_0%,transparent_68%)]"></div>
+
+        <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 text-center py-12">
+            <div class="mx-auto w-32 h-32 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-2 border-white/30 bg-wg-black/90 p-1 shadow-2xl ghost-float mb-6">
+                <img
+                    src="image.jpg"
+                    onerror="this.src='https://placehold.co/300x300/050507/f8fafc?text=WHITE+GHOST'"
+                    alt="WHITE GHOST Logo"
+                    class="w-full h-full object-cover rounded-2xl"
+                >
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/25 text-zinc-200 text-xs sm:text-sm font-bold mb-5 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-wg-ice animate-pulse"></span>
+                <span>تاق العصابة: <strong class="font-oswald tracking-widest text-white">WGT</strong> • باب التقديم مفتوح</span>
+            </div>
+
+            <h1 class="font-cinzel text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-wider text-wg-ice drop-shadow-[0_4px_25px_rgba(0,0,0,0.9)] mb-3">
+                WHITE <span class="text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-300 to-zinc-500">GHOST</span>
+            </h1>
+
+            <p class="text-lg sm:text-2xl text-zinc-200 font-semibold max-w-2xl mx-auto mb-9 leading-relaxed drop-shadow">
+                <strong class="text-white">وايت قوست (WGT)</strong> — السيطرة والولاء في شوارع FiveM. لا نُرى إلا وقت الحسم، ولا نُعرف إلا بالهيبة والانضباط.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a
+                    href="#apply"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-wg-ice text-wg-black hover:bg-zinc-200 font-black text-base px-8 py-4 rounded-2xl shadow-xl shadow-white/15 transition hover:scale-105"
+                >
+                    <i class="fa-solid fa-file-signature"></i>
+                    <span>تقديم على العصابة</span>
+                </a>
+                <a
+                    href="https://discord.gg/WGT"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="discord-server-link w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-black/70 backdrop-blur-md hover:bg-white/15 border border-white/35 text-white font-bold text-base px-8 py-4 rounded-2xl transition hover:scale-105"
+                >
+                    <i class="fa-brands fa-discord text-xl"></i>
+                    <span>دخول سيرفر الديسكورد</span>
+                </a>
+            </div>
+        </div>
+
+        <button
+            type="button"
+            id="prevSlide"
+            class="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/55 hover:bg-wg-ice hover:text-wg-black border border-white/25 text-white flex items-center justify-center backdrop-blur-md transition"
+            aria-label="الصورة السابقة"
+        >
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <button
+            type="button"
+            id="nextSlide"
+            class="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/55 hover:bg-wg-ice hover:text-wg-black border border-white/25 text-white flex items-center justify-center backdrop-blur-md transition"
+            aria-label="الصورة التالية"
+        >
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="absolute bottom-7 inset-x-0 z-20 flex flex-col items-center gap-3.5 px-4">
+            <div id="slideDots" class="flex items-center gap-2.5"></div>
+            <button
+                type="button"
+                id="quickBgBtn"
+                class="admin-only items-center gap-2 px-4 py-2 rounded-full bg-black/65 hover:bg-wg-ice hover:text-wg-black border border-white/25 text-xs sm:text-sm text-zinc-200 font-bold backdrop-blur-md transition shadow-lg"
+            >
+                <i class="fa-solid fa-images"></i>
+                <span>تغيير / رفع صور الخلفية</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- قسم الرتب والقيادة والمنيجر -->
+    <section id="hierarchy" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <span class="font-oswald text-wg-silver font-bold text-sm tracking-[0.25em] uppercase">WGT COMMAND & RANKS</span>
+            <h2 class="text-3xl sm:text-5xl font-black text-wg-ice mt-2">الرتب <span class="text-wg-silver">والقيادة</span></h2>
+            <p class="text-zinc-400 mt-4 max-w-2xl mx-auto">
+                الهيكل الإداري والميداني لعصابة <strong class="text-white">وايت قوست (WHITE GHOST)</strong> — اضغط على أي يوزر ديسكورد لنسخه فوراً.
+            </p>
+        </div>
+
+        <div class="mb-16 reveal">
+            <div class="flex items-center justify-center gap-3 mb-8">
+                <div class="h-px bg-gradient-to-l from-white/40 to-transparent w-16 sm:w-32"></div>
+                <h3 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5">
+                    <i class="fa-solid fa-crown text-zinc-200"></i>
+                    <span>الليدر (Leader)</span>
+                </h3>
+                <div class="h-px bg-gradient-to-r from-white/40 to-transparent w-16 sm:w-32"></div>
+            </div>
+            <div id="leaderGrid" class="grid grid-cols-1 max-w-2xl mx-auto gap-6"></div>
+        </div>
+
+        <div class="mb-16 reveal">
+            <div class="flex items-center justify-center gap-3 mb-8">
+                <div class="h-px bg-gradient-to-l from-white/25 to-transparent w-16 sm:w-32"></div>
+                <h3 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5">
+                    <i class="fa-solid fa-shield-halved text-zinc-300"></i>
+                    <span>الكوليدر (Co | Leader)</span>
+                </h3>
+                <div class="h-px bg-gradient-to-r from-white/25 to-transparent w-16 sm:w-32"></div>
+            </div>
+            <div id="coLeaderGrid" class="grid grid-cols-1 max-w-xl mx-auto gap-6"></div>
+        </div>
+
+        <div class="reveal">
+            <div class="flex items-center justify-center gap-3 mb-8">
+                <div class="h-px bg-gradient-to-l from-white/20 to-transparent w-16 sm:w-32"></div>
+                <h3 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5">
+                    <i class="fa-solid fa-user-tie text-zinc-400"></i>
+                    <span>المنيجر (Manager)</span>
+                </h3>
+                <div class="h-px bg-gradient-to-r from-white/20 to-transparent w-16 sm:w-32"></div>
+            </div>
+            <div id="managersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- قسم القوانين وشروط الانضمام -->
+    <section id="rules" class="py-20 bg-wg-dark/80 border-y border-white/10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto reveal">
+            <div class="text-center mb-12">
+                <span class="font-oswald text-wg-silver font-bold text-sm tracking-[0.25em]">REQUIREMENTS & RULES</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-wg-ice mt-2">القوانين <span class="text-wg-silver">وشروط الانضمام</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="glow-card bg-wg-card border border-wg-border rounded-2xl p-6 flex items-start gap-4">
+                    <span class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 text-white font-oswald font-bold text-lg flex items-center justify-center shrink-0">01</span>
+                    <div>
+                        <h4 class="text-white font-bold text-lg">الالتزام بالقوانين</h4>
+                        <p class="text-zinc-400 text-sm mt-1">الالتزام الكامل بقوانين السيرفر والـ RP وتمثيل تاق WGT بأعلى مستوى من الاحترافية.</p>
+                    </div>
+                </div>
+                <div class="glow-card bg-wg-card border border-wg-border rounded-2xl p-6 flex items-start gap-4">
+                    <span class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 text-white font-oswald font-bold text-lg flex items-center justify-center shrink-0">02</span>
+                    <div>
+                        <h4 class="text-white font-bold text-lg">التواجد والتفاعل</h4>
+                        <p class="text-zinc-400 text-sm mt-1">الحضور المستمر في الديسكورد والسيرفر والمشاركة الفعالة في تجمعات ومهام العصابة.</p>
+                    </div>
+                </div>
+                <div class="glow-card bg-wg-card border border-wg-border rounded-2xl p-6 flex items-start gap-4">
+                    <span class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 text-white font-oswald font-bold text-lg flex items-center justify-center shrink-0">03</span>
+                    <div>
+                        <h4 class="text-white font-bold text-lg">المايك الواضح</h4>
+                        <p class="text-zinc-400 text-sm mt-1">توفر مايكروفون واضح ونقي لضمان دقة وسرعة التواصل وقت المواجهات والخطط.</p>
+                    </div>
+                </div>
+                <div class="glow-card bg-wg-card border border-wg-border rounded-2xl p-6 flex items-start gap-4">
+                    <span class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 text-white font-oswald font-bold text-lg flex items-center justify-center shrink-0">04</span>
+                    <div>
+                        <h4 class="text-white font-bold text-lg">الانضباط الميداني</h4>
+                        <p class="text-zinc-400 text-sm mt-1">الالتزام بأوامر الليدر والكوليدر والمنيجر أثناء السيناريوهات والمداهمات دون تشتيت.</p>
+                    </div>
+                </div>
+                <div class="glow-card bg-wg-card border border-wg-border rounded-2xl p-6 flex items-start gap-4 sm:col-span-2 lg:col-span-2">
+                    <span class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 text-white font-oswald font-bold text-lg flex items-center justify-center shrink-0">05</span>
+                    <div>
+                        <h4 class="text-white font-bold text-lg">الاحترام المتبادل والولاء التام</h4>
+                        <p class="text-zinc-400 text-sm mt-1">الاحترام أساس العائلة، ويُمنع نهائياً نقل أي أخبار أو خطط تخص عصابة وايت قوست (WGT) للخارج.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نموذج التقديم المعتمد على الكلبات والملفات -->
+    <section id="apply" class="py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="reveal bg-wg-card border border-white/20 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-white to-transparent"></div>
+
+            <div class="text-center mb-10">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-zinc-200 text-xs font-bold mb-3">
+                    <i class="fa-solid fa-clapperboard"></i> التقديم عبر كلباتك وملف المقطع
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-wg-ice">نموذج التقديم للعصابة</h2>
+                <p class="text-zinc-400 text-sm sm:text-base mt-2">
+                    اختر نوع التقديم من قائمة <strong class="text-white">كلباتك</strong> وأرفق ملف المقطع أو رابطه ليصل مباشرة إلى لوحة الإدارة.
+                </p>
+            </div>
+
+            <form id="applicationForm" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="appName" class="block text-sm font-bold text-zinc-200 mb-2">الاسم / الآيدي في السيرفر *</label>
+                        <input
+                            type="text"
+                            id="appName"
+                            required
+                            placeholder="مثال: فهد - 108"
+                            class="w-full px-4 py-3.5 rounded-xl bg-wg-black border border-wg-border text-white placeholder-zinc-600 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/15 transition"
+                        >
+                    </div>
+                    <div>
+                        <label for="appAge" class="block text-sm font-bold text-zinc-200 mb-2">العمر *</label>
+                        <input
+                            type="number"
+                            id="appAge"
+                            min="14"
+                            max="65"
+                            required
+                            placeholder="مثال: 20"
+                            class="w-full px-4 py-3.5 rounded-xl bg-wg-black border border-wg-border text-white placeholder-zinc-600 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/15 transition"
+                        >
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="appClipsCategory" class="block text-sm font-bold text-zinc-200 mb-2">كلباتك *</label>
+                        <select
+                            id="appClipsCategory"
+                            required
+                            class="w-full px-4 py-3.5 rounded-xl bg-wg-black border border-wg-border text-white focus:outline-none focus:border-white focus:ring-2 focus:ring-white/15 transition"
+                        >
+                            <option value="" disabled selected>اختر من قائمة كلباتك</option>
+                            <option value="كلبات قنص / Aim">كلبات قنص / Aim</option>
+                            <option value="كلبات مواقف ومواجهات">كلبات مواقف ومواجهات</option>
+                            <option value="كلبات مونتاج وRP">كلبات مونتاج وRP</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="appDiscord" class="block text-sm font-bold text-zinc-200 mb-2">يوزر الديسكورد *</label>
+                        <input
+                            type="text"
+                            id="appDiscord"
+                            required
+                            placeholder="مثال: name.wgt"
+                            class="w-full px-4 py-3.5 rounded-xl bg-wg-black border border-wg-border text-white placeholder-zinc-600 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/15 transition"
+                        >
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="appClipLink" class="block text-sm font-bold text-zinc-200 mb-2">رابط المقطع / الكلب (اختياري إذا أرفقت ملف)</label>
+                        <input
+                            type="text"
+                            id="appClipLink"
+                            placeholder="ضع رابط المقطع هنا"
+                            class="w-full px-4 py-3.5 rounded-xl bg-wg-black border border-wg-border text-white placeholder-zinc-600 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/15 transition"
+                        >
+                    </div>
+                    <div>
+                        <label for="appClipFile" class="block text-sm font-bold text-zinc-200 mb-2">إرفاق ملف مقطع أو صورة من الجهاز</label>
+                        <input
+                            type="file"
+                            id="appClipFile"
+                            accept="video/*,image/*"
+                            class="w-full px-3.5 py-3 rounded-xl bg-wg-black border border-wg-border text-zinc-300 text-xs file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-wg-ice file:text-wg-black file:font-bold"
+                        >
+                    </div>
+                </div>
+
+                <div>
+                    <label for="appReason" class="block text-sm font-bold text-zinc-200 mb-2">وصف الكلبات وسبب الانضمام لـ WHITE GHOST *</label>
+                    <textarea
+                        id="appReason"
+                        rows="4"
+                        required
+                        placeholder="اذكر تفاصيل الكلبات اللي أرسلتها..."
+                        class="w-full px-4 py-3.5 rounded-xl bg-wg-black border border-wg-border text-white placeholder-zinc-600 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/15 transition resize-none"
+                    ></textarea>
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full py-4 rounded-2xl bg-wg-ice hover:bg-zinc-200 text-wg-black font-black text-lg shadow-xl shadow-white/10 transition duration-300 flex items-center justify-center gap-2"
+                >
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>إرسال طلب التقديم</span>
+                </button>
+            </form>
+
+            <div id="submitSuccessBox" class="hidden mt-8 p-6 rounded-2xl bg-zinc-900 border border-white/30 text-center space-y-4">
+                <div class="w-14 h-14 rounded-full bg-wg-ice text-wg-black flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="text-xl font-black text-white">تم إرسال طلب تقديمك بنجاح!</h3>
+                <p class="text-sm text-zinc-300">
+                    تم حفظ طلبك في قائمة الإدارة لمراجعته، كما يمكنك نسخ النص الاحتياطي إذا أردت.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <button
+                        type="button"
+                        id="copyAppBtn"
+                        class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition flex items-center justify-center gap-2"
+                    >
+                        <i class="fa-solid fa-copy"></i>
+                        <span>نسخ نص الطلب</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بطاقة الديسكورد الرسمية -->
+    <section id="discord" class="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="reveal bg-wg-dark border border-white/15 rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+            <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-right">
+                <img
+                    src="image.jpg"
+                    onerror="this.src='https://placehold.co/120x120/050507/f8fafc?text=WGT'"
+                    alt="WHITE GHOST Server"
+                    class="w-20 h-20 rounded-2xl object-cover border border-white/25 bg-black shrink-0"
+                >
+                <div>
+                    <span class="font-oswald text-xs font-bold tracking-[0.25em] text-wg-silver">OFFICIAL DISCORD SERVER</span>
+                    <h3 class="text-2xl sm:text-3xl font-black text-white mt-1">سيرفر WHITE GHOST الرسمي</h3>
+                    <p class="text-zinc-400 text-sm mt-1">انضم لمتابعة التحديثات، التقديم، والتواصل مع الليدر والكوليدر والمنيجر.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+                <button
+                    type="button"
+                    id="copyInviteBtn"
+                    class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/20 text-white font-bold text-sm transition flex items-center justify-center gap-2"
+                >
+                    <i class="fa-regular fa-copy"></i>
+                    <span>نسخ الرابط</span>
+                </button>
+                <a
+                    href="https://discord.gg/WGT"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="discord-server-link w-full sm:w-auto px-6 py-3.5 rounded-xl bg-wg-ice hover:bg-zinc-200 text-wg-black font-black text-sm transition flex items-center justify-center gap-2"
+                >
+                    <i class="fa-brands fa-discord text-lg"></i>
+                    <span>دخول السيرفر</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="bg-wg-black border-t border-white/10 py-12 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-right">
+            <div class="flex items-center gap-4 flex-col sm:flex-row">
+                <img
+                    src="image.jpg"
+                    onerror="this.src='https://placehold.co/80x80/050507/f8fafc?text=WGT'"
+                    alt="WHITE GHOST Logo"
+                    class="w-12 h-12 rounded-xl object-cover border border-white/20"
+                >
+                <div>
+                    <p class="font-cinzel font-black text-white tracking-widest">WHITE GHOST • WGT</p>
+                    <p class="text-xs text-zinc-500 mt-0.5">جميع الحقوق محفوظة لعصابة وايت قوست (WHITE GHOST).</p>
+                </div>
+            </div>
+            <div class="text-xs text-zinc-500">
+                الديسكورد الرسمي: <span class="text-zinc-300 font-semibold">https://discord.gg/WGT</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة تسجيل الدخول بكلمة مرور -->
+    <div id="loginModal" class="hidden fixed inset-0 z-[110] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-wg-card border border-white/25 rounded-3xl p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>تسجيل دخول الإدارة</span>
+                </h3>
+                <button type="button" id="closeLoginBtn" class="text-zinc-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-zinc-400">
+                أدخل كلمة المرور الخاصة بك لتفعيل التعديل ومشاهدة قائمة المتقدمين.
+            </p>
+            <div>
+                <label for="adminPassInput" class="block text-xs font-bold text-zinc-300 mb-1.5">كلمة المرور</label>
+                <input
+                    type="password"
+                    id="adminPassInput"
+                    placeholder="أدخل الباسورد"
+                    class="w-full px-4 py-3 rounded-xl bg-wg-black border border-wg-border text-white text-sm"
+                >
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" id="cancelLoginBtn" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-zinc-300">
+                    إلغاء
+                </button>
+                <button type="button" id="confirmLoginBtn" class="px-5 py-2.5 rounded-xl bg-wg-ice hover:bg-zinc-200 text-wg-black text-xs font-black">
+                    دخول
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة لوحة الإدارة (مع قائمة المتقدمين) -->
+    <div id="adminModal" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-4xl mx-auto my-6 bg-wg-card border border-white/25 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-8">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span>لوحة إدارة WHITE GHOST (WGT)</span>
+                    </h3>
+                    <p class="text-xs text-zinc-400 mt-1">مشاهدة المتقدمين، تعديل صور العيال والرتب، والخلفيات.</p>
+                </div>
+                <button type="button" id="closeAdminBtn" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- قائمة المتقدمين -->
+            <div class="bg-wg-black/70 border border-wg-border rounded-2xl p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="font-bold text-white text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-users-viewfinder"></i>
+                        <span>قائمة المتقدمين (<span id="appsCount">0</span>)</span>
+                    </h4>
+                    <button type="button" id="clearAppsBtn" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 text-xs font-bold">
+                        مسح الكل
+                    </button>
+                </div>
+                <div id="adminApplicationsList" class="space-y-3 max-h-80 overflow-y-auto pl-1"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-wg-black/70 border border-wg-border rounded-2xl p-4 space-y-3">
+                    <h4 class="font-bold text-white text-sm">رابط الديسكورد ومدة الخلفية</h4>
+                    <div>
+                        <label for="adminDiscordUrl" class="block text-xs text-zinc-400 mb-1">رابط سيرفر الديسكورد</label>
+                        <input type="text" id="adminDiscordUrl" class="w-full px-3.5 py-2.5 rounded-xl bg-wg-dark border border-wg-border text-white text-sm">
+                    </div>
+                    <div>
+                        <label for="adminSlideInterval" class="block text-xs text-zinc-400 mb-1">مدة التبديل بين الخلفيات (بالثواني)</label>
+                        <input type="number" id="adminSlideInterval" min="2" max="60" class="w-full px-3.5 py-2.5 rounded-xl bg-wg-dark border border-wg-border text-white text-sm">
+                    </div>
+                    <button type="button" id="saveSettingsBtn" class="px-4 py-2.5 rounded-xl bg-wg-ice text-wg-black font-black text-xs">
+                        حفظ الإعدادات
+                    </button>
+                </div>
+
+                <div class="bg-wg-black/70 border border-wg-border rounded-2xl p-4 space-y-3">
+                    <h4 class="font-bold text-white text-sm">إضافة صورة خلفية</h4>
+                    <div>
+                        <label for="adminBgUrl" class="block text-xs text-zinc-400 mb-1">اسم ملف الصورة أو رابطها</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="adminBgUrl" placeholder="مثال: bg1.jpg" class="flex-1 px-3.5 py-2.5 rounded-xl bg-wg-dark border border-wg-border text-white text-sm">
+                            <button type="button" id="addBgUrlBtn" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs">
+                                إضافة
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="adminBgFile" class="block text-xs text-zinc-400 mb-1">أو رفع صور من الجهاز</label>
+                        <input type="file" id="adminBgFile" accept="image/*" multiple class="w-full text-xs text-zinc-300">
+                    </div>
+                    <div id="adminBgList" class="flex flex-wrap gap-2 pt-1"></div>
+                </div>
+            </div>
+
+            <!-- تعديل أو إضافة عضو -->
+            <div class="bg-wg-black/70 border border-wg-border rounded-2xl p-4 space-y-3">
+                <h4 id="memberFormTitle" class="font-bold text-white text-sm">تعديل / إضافة عضو رتبة</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <select id="newMemberRole" class="px-3.5 py-2.5 rounded-xl bg-wg-dark border border-wg-border text-white text-sm">
+                        <option value="Leader">Leader</option>
+                        <option value="Co | Leader">Co | Leader</option>
+                        <option value="Manager" selected>Manager</option>
+                    </select>
+                    <input type="text" id="newMemberName" placeholder="الاسم" class="px-3.5 py-2.5 rounded-xl bg-wg-dark border border-wg-border text-white text-sm">
+                    <input type="text" id="newMemberUser" placeholder="يوزر الديسكورد" class="px-3.5 py-2.5 rounded-xl bg-wg-dark border border-wg-border text-white text-sm">
+                    <input type="text" id="newMemberAvatar" placeholder="اسم ملف الصورة أو رابطها" class="px-3.5 py-2.5 rounded-xl bg-wg-dark border border-wg-border text-white text-sm">
+                </div>
+                <div>
+                    <label for="newMemberAvatarFile" class="block text-xs text-zinc-400 mb-1">أو اختر صورة للعضو من جهازك</label>
+                    <input type="file" id="newMemberAvatarFile" accept="image/*" class="w-full text-xs text-zinc-300">
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <div class="flex gap-2">
+                        <button type="button" id="addMemberBtn" class="px-5 py-2.5 rounded-xl bg-wg-ice text-wg-black font-black text-xs">
+                            حفظ العضو
+                        </button>
+                        <button type="button" id="cancelEditMemberBtn" class="hidden px-4 py-2.5 rounded-xl bg-white/10 text-zinc-200 font-bold text-xs">
+                            إلغاء التعديل
+                        </button>
+                    </div>
+                    <button type="button" id="resetDefaultBtn" class="px-4 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 font-bold text-xs">
+                        استعادة البيانات الافتراضية
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 left-6 z-[120] bg-wg-ice text-wg-black font-black text-sm px-5 py-3 rounded-2xl shadow-2xl opacity-0 pointer-events-none translate-y-4 transition-all duration-300"></div>
+
+    <script>
+        // غيّر كلمة المرور هنا إلى الباسورد اللي تبيه
+        const ADMIN_PASSCODE = "WGT2026";
+        const AUTH_KEY = "WGT_AUTH_SESSION_V1";
+        const STORAGE_KEY = "WGT_GANG_DATA_V3";
+        const APPS_KEY = "WGT_APPLICATIONS_LIST_V1";
+
+        const DEFAULT_DATA = {
+            discordUrl: "https://discord.gg/WGT",
+            slideIntervalSec: 5,
+            backgrounds: [
+                "bg1.jpg",
+                "bg2.jpg",
+                "bg3.jpg",
+                "bg4.jpg"
+            ],
+            members: [
+                {
+                    id: "leader-1",
+                    role: "Leader",
+                    name: "Abu Naif",
+                    username: "r1n.z",
+                    avatar: "Desktop Screenshot 2026.12.28 - 17.11.58.20.jpg"
+                },
+                {
+                    id: "coleader-1",
+                    role: "Co | Leader",
+                    name: "trk",
+                    username: "trk4_",
+                    avatar: "Desktop Screenshot 2026.12.28 - 17.13.11.71.jpg"
+                },
+                {
+                    id: "mgr-1",
+                    role: "Manager",
+                    name: "gf3.",
+                    username: "gf3.",
+                    avatar: "Desktop Screenshot 2026.12.28 - 17.11.05.26.jpg"
+                },
+                {
+                    id: "mgr-2",
+                    role: "Manager",
+                    name: "MBA",
+                    username: "m4rad2",
+                    avatar: "Desktop Screenshot 2026.12.28 - 17.11.14.77.jpg"
+                },
+                {
+                    id: "mgr-3",
+                    role: "Manager",
+                    name: "NBJJ",
+                    username: "its_nawafl",
+                    avatar: "Desktop Screenshot 2026.12.28 - 17.11.27.82.jpg"
+                },
+                {
+                    id: "mgr-4",
+                    role: "Manager",
+                    name: "REXN",
+                    username: "rexn.a",
+                    avatar: "Desktop Screenshot 2026.12.28 - 17.11.35.22.jpg"
+                },
+                {
+                    id: "mgr-5",
+                    role: "Manager",
+                    name: "Zayedd",
+                    username: "8ljj",
+                    avatar: "Desktop Screenshot 2026.12.28 - 17.11.41.39.jpg"
+                }
+            ]
+        };
+
+        let state = loadState();
+        let isAuthed = sessionStorage.getItem(AUTH_KEY) === "1";
+        let editingMemberId = null;
+        let currentSlide = 0;
+        let slideTimer = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredClone(DEFAULT_DATA);
+                const parsed = JSON.parse(raw);
+                return {
+                    ...structuredClone(DEFAULT_DATA),
+                    ...parsed,
+                    backgrounds: Array.isArray(parsed.backgrounds) && parsed.backgrounds.length
+                        ? parsed.backgrounds
+                        : structuredClone(DEFAULT_DATA.backgrounds),
+                    members: Array.isArray(parsed.members) && parsed.members.length
+                        ? parsed.members
+                        : structuredClone(DEFAULT_DATA.members)
+                };
+            } catch (_) {
+                return structuredClone(DEFAULT_DATA);
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        function loadApplications() {
+            try {
+                const raw = localStorage.getItem(APPS_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveApplications(list) {
+            localStorage.setItem(APPS_KEY, JSON.stringify(list));
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.remove("opacity-0", "pointer-events-none", "translate-y-4");
+            toast.classList.add("opacity-100", "translate-y-0");
+            setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "pointer-events-none", "translate-y-4");
+            }, 2400);
+        }
+
+        function copyToClipboard(text, message) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(message)).catch(() => fallbackCopy(text, message));
+            } else {
+                fallbackCopy(text, message);
+            }
+        }
+
+        function fallbackCopy(text, message) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast(message);
+        }
+
+        function updateAuthUI() {
+            document.body.classList.toggle("is-authenticated", isAuthed);
+            document.getElementById("authBtnLabel").textContent = isAuthed ? "تسجيل الخروج" : "تسجيل الدخول";
+            if (!isAuthed) {
+                document.getElementById("adminModal").classList.add("hidden");
+            }
+        }
+
+        function openLoginModal() {
+            document.getElementById("adminPassInput").value = "";
+            document.getElementById("loginModal").classList.remove("hidden");
+            setTimeout(() => document.getElementById("adminPassInput").focus(), 50);
+        }
+
+        function closeLoginModal() {
+            document.getElementById("loginModal").classList.add("hidden");
+        }
+
+        function handleLogin() {
+            const pass = document.getElementById("adminPassInput").value;
+            if (pass === ADMIN_PASSCODE) {
+                isAuthed = true;
+                sessionStorage.setItem(AUTH_KEY, "1");
+                closeLoginModal();
+                updateAuthUI();
+                openAdminModal();
+                showToast("تم تسجيل الدخول بنجاح");
+            } else {
+                showToast("كلمة المرور غير صحيحة");
+            }
+        }
+
+        function openAdminModal() {
+            if (!isAuthed) {
+                openLoginModal();
+                return;
+            }
+            document.getElementById("adminDiscordUrl").value = state.discordUrl;
+            document.getElementById("adminSlideInterval").value = state.slideIntervalSec;
+            renderAdminBgList();
+            renderApplications();
+            document.getElementById("adminModal").classList.remove("hidden");
+        }
+
+        function closeAdminModal() {
+            document.getElementById("adminModal").classList.add("hidden");
+        }
+
+        function renderApplications() {
+            const container = document.getElementById("adminApplicationsList");
+            const countEl = document.getElementById("appsCount");
+            if (!container || !countEl) return;
+
+            const list = loadApplications();
+            countEl.textContent = list.length;
+            container.innerHTML = "";
+
+            if (!list.length) {
+                container.innerHTML = `<p class="text-xs text-zinc-400 text-center py-4">لا يوجد تقديمات حالياً.</p>`;
+                return;
+            }
+
+            list.forEach((app) => {
+                const card = document.createElement("div");
+                card.className = "bg-wg-dark border border-wg-border rounded-xl p-3.5 text-xs space-y-1.5";
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <strong class="text-white text-sm">${escapeHtml(app.name)}</strong>
+                        <span class="text-zinc-500">${escapeHtml(app.date)}</span>
+                    </div>
+                    <div class="text-zinc-300">العمر: <strong>${escapeHtml(app.age)}</strong> • اليوزر: <strong dir="ltr">${escapeHtml(app.discord)}</strong></div>
+                    <div class="text-zinc-300">كلباتك: <strong>${escapeHtml(app.category)}</strong></div>
+                    <div class="text-zinc-300 break-all">رابط المقطع: ${escapeHtml(app.clipLink || "غير مرفق")}</div>
+                    <div class="text-zinc-300">الملف: ${escapeHtml(app.fileInfo || "لا يوجد")}</div>
+                    <div class="text-zinc-400 bg-wg-black/60 rounded-lg p-2">${escapeHtml(app.reason)}</div>
+                    <div class="flex justify-end pt-1">
+                        <button type="button" data-del-id="${app.id}" class="del-app-btn px-3 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 font-bold">
+                            حذف الطلب
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            container.querySelectorAll(".del-app-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    if (!isAuthed) return openLoginModal();
+                    const id = btn.getAttribute("data-del-id");
+                    const updated = loadApplications().filter((item) => item.id !== id);
+                    saveApplications(updated);
+                    renderApplications();
+                    showToast("تم حذف التقديم");
+                });
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function resetMemberForm() {
+            editingMemberId = null;
+            document.getElementById("memberFormTitle").textContent = "تعديل / إضافة عضو رتبة";
+            document.getElementById("addMemberBtn").textContent = "حفظ العضو";
+            document.getElementById("cancelEditMemberBtn").classList.add("hidden");
+            document.getElementById("newMemberName").value = "";
+            document.getElementById("newMemberUser").value = "";
+            document.getElementById("newMemberAvatar").value = "";
+            document.getElementById("newMemberAvatarFile").value = "";
+        }
+
+        function startEditMember(member) {
+            if (!isAuthed) return openLoginModal();
+            editingMemberId = member.id;
+            document.getElementById("memberFormTitle").textContent = `تعديل بيانات: ${member.name}`;
+            document.getElementById("addMemberBtn").textContent = "تحديث العضو";
+            document.getElementById("cancelEditMemberBtn").classList.remove("hidden");
+            document.getElementById("newMemberRole").value = member.role;
+            document.getElementById("newMemberName").value = member.name;
+            document.getElementById("newMemberUser").value = member.username;
+            document.getElementById("newMemberAvatar").value = member.avatar.startsWith("data:image") ? "" : member.avatar;
+            openAdminModal();
+        }
+
+        function applyDiscordLinks() {
+            document.querySelectorAll(".discord-server-link").forEach((el) => {
+                el.href = state.discordUrl;
+            });
+        }
+
+        function renderSlideshow() {
+            const container = document.getElementById("slideshowContainer");
+            const dots = document.getElementById("slideDots");
+            container.innerHTML = "";
+            dots.innerHTML = "";
+
+            const slidesData = state.backgrounds.length ? state.backgrounds : ["image.jpg"];
+            slidesData.forEach((src, index) => {
+                const slide = document.createElement("div");
+                slide.className = "slide" + (index === 0 ? " active" : "");
+                slide.style.backgroundImage = `url("${src.replace(/"/g, "&quot;")}")`;
+                container.appendChild(slide);
+
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "h-2.5 rounded-full transition-all " + (index === 0 ? "w-7 bg-wg-ice" : "w-2.5 bg-white/35");
+                dot.setAttribute("aria-label", `شريحة ${index + 1}`);
+                dot.addEventListener("click", () => goToSlide(index));
+                dots.appendChild(dot);
+            });
+
+            currentSlide = 0;
+            startSlideTimer();
+        }
+
+        function goToSlide(index) {
+            const slides = document.querySelectorAll("#slideshowContainer .slide");
+            const dots = document.querySelectorAll("#slideDots button");
+            if (!slides.length) return;
+
+            slides[currentSlide]?.classList.remove("active");
+            if (dots[currentSlide]) {
+                dots[currentSlide].className = "h-2.5 w-2.5 rounded-full bg-white/35 transition-all";
+            }
+
+            currentSlide = (index + slides.length) % slides.length;
+            slides[currentSlide]?.classList.add("active");
+            if (dots[currentSlide]) {
+                dots[currentSlide].className = "h-2.5 w-7 rounded-full bg-wg-ice transition-all";
+            }
+            startSlideTimer();
+        }
+
+        function startSlideTimer() {
+            if (slideTimer) clearInterval(slideTimer);
+            const slides = document.querySelectorAll("#slideshowContainer .slide");
+            if (slides.length > 1) {
+                slideTimer = setInterval(() => {
+                    goToSlide(currentSlide + 1);
+                }, (state.slideIntervalSec || 5) * 1000);
+            }
+        }
+
+        function renderAdminBgList() {
+            const list = document.getElementById("adminBgList");
+            list.innerHTML = "";
+            state.backgrounds.forEach((src, idx) => {
+                const chip = document.createElement("div");
+                chip.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-wg-dark border border-wg-border text-xs text-zinc-200";
+                const textSpan = document.createElement("span");
+                textSpan.textContent = src.startsWith("data:image") ? `صورة مرفوعة #${idx + 1}` : src;
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "text-red-400 hover:text-red-200 font-bold";
+                delBtn.textContent = "×";
+                delBtn.addEventListener("click", () => {
+                    state.backgrounds.splice(idx, 1);
+                    saveState();
+                    renderSlideshow();
+                    renderAdminBgList();
+                });
+                chip.appendChild(textSpan);
+                chip.appendChild(delBtn);
+                list.appendChild(chip);
+            });
+        }
+
+        function createMemberCard(member, isLeader = false) {
+            const card = document.createElement("div");
+            card.className = `glow-card rounded-2xl p-5 flex flex-col gap-4 ${isLeader ? "leader-card" : "bg-wg-card border border-wg-border"}`;
+
+            const top = document.createElement("div");
+            top.className = "flex items-center gap-4";
+
+            const img = document.createElement("img");
+            img.src = member.avatar || "image.jpg";
+            img.alt = member.name;
+            img.className = "w-16 h-16 rounded-2xl object-cover border border-white/20 bg-black shrink-0";
+            img.onerror = function () {
+                this.src = "image.jpg";
+            };
+
+            const info = document.createElement("div");
+            info.className = "min-w-0";
+
+            const badge = document.createElement("span");
+            badge.className = "inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-200 mb-1";
+            badge.textContent = member.role;
+
+            const nameEl = document.createElement("div");
+            nameEl.className = "font-black text-white text-base truncate";
+            nameEl.textContent = member.name;
+
+            const userEl = document.createElement("div");
+            userEl.className = "text-xs text-zinc-400 truncate";
+            userEl.dir = "ltr";
+            userEl.textContent = member.username;
+
+            info.appendChild(badge);
+            info.appendChild(nameEl);
+            info.appendChild(userEl);
+
+            top.appendChild(img);
+            top.appendChild(info);
+
+            const actions = document.createElement("div");
+            actions.className = "flex items-center gap-2 mt-auto flex-wrap";
+
+            const copyBtn = document.createElement("button");
+            copyBtn.type = "button";
+            copyBtn.className = "flex-1 py-2 px-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs font-bold text-zinc-200 transition";
+            copyBtn.innerHTML = `<i class="fa-regular fa-copy ml-1"></i> نسخ اليوزر`;
+            copyBtn.addEventListener("click", () => copyToClipboard(member.username, `تم نسخ يوزر ${member.name}`));
+
+            const editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "admin-only py-2 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white";
+            editBtn.textContent = "تعديل";
+            editBtn.addEventListener("click", () => startEditMember(member));
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "admin-only py-2 px-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-xs font-bold text-red-300";
+            delBtn.textContent = "حذف";
+            delBtn.addEventListener("click", () => {
+                if (!isAuthed) return openLoginModal();
+                state.members = state.members.filter((m) => m.id !== member.id);
+                saveState();
+                renderMembers();
+                showToast("تم حذف العضو");
+            });
+
+            actions.appendChild(copyBtn);
+            actions.appendChild(editBtn);
+            actions.appendChild(delBtn);
+
+            card.appendChild(top);
+            card.appendChild(actions);
+            return card;
+        }
+
+        function renderMembers() {
+            const leaderGrid = document.getElementById("leaderGrid");
+            const coLeaderGrid = document.getElementById("coLeaderGrid");
+            const managersGrid = document.getElementById("managersGrid");
+
+            leaderGrid.innerHTML = "";
+            coLeaderGrid.innerHTML = "";
+            managersGrid.innerHTML = "";
+
+            state.members.forEach((m) => {
+                if (m.role === "Leader") {
+                    leaderGrid.appendChild(createMemberCard(m, true));
+                } else if (m.role === "Co | Leader") {
+                    coLeaderGrid.appendChild(createMemberCard(m, false));
+                } else {
+                    managersGrid.appendChild(createMemberCard(m, false));
+                }
+            });
+        }
+
+        document.getElementById("authBtn").addEventListener("click", () => {
+            if (isAuthed) {
+                isAuthed = false;
+                sessionStorage.removeItem(AUTH_KEY);
+                resetMemberForm();
+                updateAuthUI();
+                showToast("تم تسجيل الخروج");
+            } else {
+                openLoginModal();
+            }
+        });
+
+        document.getElementById("confirmLoginBtn").addEventListener("click", handleLogin);
+        document.getElementById("closeLoginBtn").addEventListener("click", closeLoginModal);
+        document.getElementById("cancelLoginBtn").addEventListener("click", closeLoginModal);
+        document.getElementById("adminPassInput").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") handleLogin();
+        });
+
+        document.getElementById("openAdminBtn").addEventListener("click", openAdminModal);
+        document.getElementById("closeAdminBtn").addEventListener("click", closeAdminModal);
+        document.getElementById("quickBgBtn").addEventListener("click", openAdminModal);
+        document.getElementById("cancelEditMemberBtn").addEventListener("click", resetMemberForm);
+
+        document.getElementById("prevSlide").addEventListener("click", () => goToSlide(currentSlide - 1));
+        document.getElementById("nextSlide").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+        document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+            if (!isAuthed) return openLoginModal();
+            const urlVal = document.getElementById("adminDiscordUrl").value.trim();
+            const secVal = parseInt(document.getElementById("adminSlideInterval").value, 10);
+            state.discordUrl = urlVal || "https://discord.gg/WGT";
+            state.slideIntervalSec = Number.isFinite(secVal) && secVal >= 2 ? secVal : 5;
+            saveState();
+            applyDiscordLinks();
+            startSlideTimer();
+            showToast("تم حفظ الإعدادات");
+        });
+
+        document.getElementById("addBgUrlBtn").addEventListener("click", () => {
+            if (!isAuthed) return openLoginModal();
+            const input = document.getElementById("adminBgUrl");
+            const val = input.value.trim();
+            if (!val) return;
+            state.backgrounds.push(val);
+            input.value = "";
+            saveState();
+            renderSlideshow();
+            renderAdminBgList();
+            showToast("تمت إضافة الخلفية");
+        });
+
+        document.getElementById("adminBgFile").addEventListener("change", (e) => {
+            if (!isAuthed) return openLoginModal();
+            const files = Array.from(e.target.files || []);
+            files.forEach((file) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    state.backgrounds.push(ev.target.result);
+                    saveState();
+                    renderSlideshow();
+                    renderAdminBgList();
+                };
+                reader.readAsDataURL(file);
+            });
+            e.target.value = "";
+            showToast("تم تحميل صور الخلفية");
+        });
+
+        document.getElementById("addMemberBtn").addEventListener("click", () => {
+            if (!isAuthed) return openLoginModal();
+            const role = document.getElementById("newMemberRole").value;
+            const name = document.getElementById("newMemberName").value.trim();
+            const username = document.getElementById("newMemberUser").value.trim();
+            const avatarInput = document.getElementById("newMemberAvatar").value.trim();
+            const fileInput = document.getElementById("newMemberAvatarFile").files?.[0];
+
+            if (!name || !username) {
+                showToast("أدخل الاسم واليوزر أولاً");
+                return;
+            }
+
+            const finalizeSave = (avatarVal) => {
+                if (editingMemberId) {
+                    state.members = state.members.map((m) =>
+                        m.id === editingMemberId
+                            ? { ...m, role, name, username, avatar: avatarVal || m.avatar || "image.jpg" }
+                            : m
+                    );
+                    showToast("تم تحديث بيانات العضو");
+                } else {
+                    state.members.push({
+                        id: "m-" + Date.now(),
+                        role,
+                        name,
+                        username,
+                        avatar: avatarVal || "image.jpg"
+                    });
+                    showToast("تمت إضافة العضو");
+                }
+                saveState();
+                renderMembers();
+                resetMemberForm();
+            };
+
+            if (fileInput) {
+                const reader = new FileReader();
+                reader.onload = (ev) => finalizeSave(ev.target.result);
+                reader.readAsDataURL(fileInput);
+            } else {
+                const existing = state.members.find((m) => m.id === editingMemberId);
+                finalizeSave(avatarInput || existing?.avatar || "image.jpg");
+            }
+        });
+
+        document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+            if (!isAuthed) return openLoginModal();
+            state = structuredClone(DEFAULT_DATA);
+            localStorage.removeItem(STORAGE_KEY);
+            resetMemberForm();
+            applyDiscordLinks();
+            renderSlideshow();
+            renderMembers();
+            renderAdminBgList();
+            showToast("تمت استعادة البيانات الافتراضية");
+        });
+
+        document.getElementById("clearAppsBtn").addEventListener("click", () => {
+            if (!isAuthed) return openLoginModal();
+            saveApplications([]);
+            renderApplications();
+            showToast("تم مسح جميع التقديمات");
+        });
+
+        let lastPreparedAppText = "";
+        document.getElementById("applicationForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("appName").value.trim();
+            const age = document.getElementById("appAge").value.trim();
+            const clipCategory = document.getElementById("appClipsCategory").value;
+            const discord = document.getElementById("appDiscord").value.trim();
+            const clipLink = document.getElementById("appClipLink").value.trim() || "غير مرفق";
+            const file = document.getElementById("appClipFile").files?.[0];
+            const reason = document.getElementById("appReason").value.trim();
+            const fileInfo = file ? `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)` : "لا يوجد ملف مرفق";
+
+            const newApp = {
+                id: "app-" + Date.now(),
+                date: new Date().toLocaleString("ar-SA"),
+                name,
+                age,
+                discord,
+                category: clipCategory,
+                clipLink,
+                fileInfo,
+                reason
+            };
+
+            const list = loadApplications();
+            list.unshift(newApp);
+            saveApplications(list);
+            renderApplications();
+
+            lastPreparedAppText = [
+                "تقديم جديد — WHITE GHOST (WGT)",
+                `الاسم / الآيدي: ${name}`,
+                `العمر: ${age}`,
+                `يوزر الديسكورد: ${discord}`,
+                `كلباتك: ${clipCategory}`,
+                `رابط المقطع: ${clipLink}`,
+                `الملف المرفق: ${fileInfo}`,
+                `التفاصيل: ${reason}`
+            ].join("\n");
+
+            document.getElementById("submitSuccessBox").classList.remove("hidden");
+            document.getElementById("applicationForm").reset();
+            showToast("تم إرسال تقديمك بنجاح");
+        });
+
+        document.getElementById("copyAppBtn").addEventListener("click", () => {
+            if (lastPreparedAppText) {
+                copyToClipboard(lastPreparedAppText, "تم نسخ نص التقديم");
+            }
+        });
+
+        document.getElementById("copyInviteBtn").addEventListener("click", () => {
+            copyToClipboard(state.discordUrl, "تم نسخ رابط الديسكورد");
+        });
+
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+        document.querySelectorAll(".mobile-link").forEach((link) => {
+            link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+        updateAuthUI();
+        applyDiscordLinks();
+        renderSlideshow();
+        renderMembers();
+        renderApplications();
+    </script>
+</body>
+</html>
+

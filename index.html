@@ -1372,6 +1372,131 @@
         renderMembers();
         renderApplications();
     </script>
+<script>
+// ===== إصلاح تغيير الصور (اللوجو، الخلفيات، الأعضاء) =====
+
+// حفظ آمن: لو امتلت مساحة المتصفح يطلع تنبيه بدل ما يتعطل الموقع
+saveState = function () {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+    } catch (_) {
+        setTimeout(() => showToast("المساحة امتلأت: التغيير لن يبقى بعد التحديث"), 100);
+        return false;
+    }
+};
+
+// تصغير الصورة قبل حفظها
+function readImage(file, maxSize, done) {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+        const k = Math.min(1, maxSize / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * k);
+        c.height = Math.round(img.height * k);
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#050507";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        done(c.toDataURL("image/jpeg", 0.75));
+    };
+    img.onerror = () => {
+        URL.revokeObjectURL(url);
+        showToast("تعذر قراءة الصورة، جرب JPG أو PNG");
+    };
+    img.src = url;
+}
+
+function pickImage(maxSize, done) {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+    input.onchange = () => input.files[0] && readImage(input.files[0], maxSize, done);
+    input.click();
+}
+
+function makeBtn(text, onClick) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "admin-only items-center justify-center py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white";
+    b.textContent = text;
+    b.addEventListener("click", () => isAuthed ? onClick() : openLoginModal());
+    return b;
+}
+
+// ----- اللوجو -----
+const logoImgs = document.querySelectorAll('img[src="image.jpg"], img[alt^="WHITE GHOST"]');
+function applyLogo() {
+    if (state.logo) logoImgs.forEach((el) => (el.src = state.logo));
+    else logoImgs.forEach((el) => (el.src = "image.jpg"));
+}
+document.getElementById("adminApplicationsList").parentElement.after(makeBtn("تغيير اللوجو", () =>
+    pickImage(400, (data) => {
+        state.logo = data;
+        if (saveState()) showToast("تم تغيير اللوجو");
+        applyLogo();
+    })
+));
+document.getElementById("resetDefaultBtn").addEventListener("click", applyLogo);
+
+// ----- الخلفيات -----
+const oldBgInput = document.getElementById("adminBgFile");
+const bgInput = oldBgInput.cloneNode();
+oldBgInput.replaceWith(bgInput);
+bgInput.addEventListener("change", () => {
+    if (!isAuthed) return openLoginModal();
+    Array.from(bgInput.files).forEach((file) => readImage(file, 1600, (data) => {
+        state.backgrounds.push(data);
+        if (saveState()) showToast("تمت إضافة الخلفية");
+        renderSlideshow();
+        renderAdminBgList();
+        goToSlide(state.backgrounds.length - 1);
+    }));
+    bgInput.value = "";
+});
+
+// ----- صورة العضو من لوحة الإدارة -----
+document.getElementById("newMemberAvatarFile").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    readImage(file, 500, (data) => {
+        document.getElementById("newMemberAvatar").value = data;
+        e.target.value = "";
+        showToast("الصورة جاهزة، اضغط حفظ العضو");
+    });
+});
+
+// ----- زر تغيير الصورة على كل عضو -----
+const baseCard = createMemberCard;
+createMemberCard = function (member, isLeader) {
+    const card = baseCard(member, isLeader);
+    const img = card.querySelector("img");
+    img.onerror = () => {
+        img.onerror = null;
+        img.src = "https://placehold.co/120x120/050507/f8fafc?text=WGT";
+    };
+    card.lastElementChild.appendChild(makeBtn("تغيير الصورة", () =>
+        pickImage(500, (data) => {
+            member.avatar = data;
+            if (saveState()) showToast("تم تغيير الصورة");
+            renderMembers();
+        })
+    ));
+    return card;
+};
+
+// زر "تعديل" ينزلك على نموذج التعديل مباشرة
+const baseEdit = startEditMember;
+startEditMember = function (member) {
+    baseEdit(member);
+    document.getElementById("memberFormTitle").scrollIntoView({ block: "center" });
+};
+
+applyLogo();
+renderMembers();
+</script>
 </body>
 </html>
 

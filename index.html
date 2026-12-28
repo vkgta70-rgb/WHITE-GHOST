@@ -1497,6 +1497,39 @@ startEditMember = function (member) {
 applyLogo();
 renderMembers();
 </script>
+<script id="wgt-publish-tool">
+(() => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "w-full py-3 rounded-xl bg-wg-ice text-wg-black font-black text-sm";
+    btn.textContent = "نشر للزوار (اختر ملف index.html)";
+    document.getElementById("adminApplicationsList").parentElement.before(btn);
+    btn.addEventListener("click", () => {
+        if (!isAuthed) return openLoginModal();
+        const input = document.createElement("input");
+        input.type = "file";
+        input.accept = ".html,.htm";
+        input.onchange = async () => {
+            let src = await input.files[0].text();
+            if (!src.includes('id="wgt-publish-tool"')) return showToast("اختر ملف الموقع الصحيح");
+            const open = "<scr" + 'ipt id="wgt-published">';
+            const close = "</scr" + "ipt>";
+            const old = src.lastIndexOf(open + "\n");
+            if (old > -1) src = src.slice(0, old) + src.slice(src.indexOf(close, old) + close.length);
+            const data = JSON.stringify(state).replace(/</g, "\\u003c");
+            const block = open + "\nObject.assign(DEFAULT_DATA, " + data + ");\n" +
+                "if (!localStorage.getItem(STORAGE_KEY)) { state = structuredClone(DEFAULT_DATA); applyLogo(); applyDiscordLinks(); renderSlideshow(); renderMembers(); }\n" + close;
+            const i = src.lastIndexOf("</body>");
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(new Blob([src.slice(0, i) + block + src.slice(i)], { type: "text/html" }));
+            a.download = "index.html";
+            a.click();
+            showToast("نزل الملف الجديد، ارفعه على الاستضافة");
+        };
+        input.click();
+    });
+})();
+</script>
 </body>
 </html>
 
